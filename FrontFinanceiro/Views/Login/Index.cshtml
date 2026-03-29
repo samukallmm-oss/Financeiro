@@ -1,0 +1,59 @@
+﻿@{
+    // Isso remove a Navbar verde padrão só dessa tela de login
+    Layout = null; 
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - FinançasApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body { background-color: #f8f9fa; display: flex; align-items: center; justify-content: center; height: 100vh; }
+        .bg-custom-green { background-color: #20c997; }
+        .btn-custom-purple { background-color: #6f42c1; color: white; border: none; }
+        .btn-custom-purple:hover { background-color: #59339d; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="card border-0 shadow-lg" style="width: 100%; max-width: 400px; border-radius: 15px;">
+        <div class="card-header bg-custom-green text-white text-center py-4 border-0" style="border-radius: 15px 15px 0 0;">
+            <h3 class="mb-0 fw-bold">💰 FinançasApp</h3>
+            <p class="mb-0 small text-white-50">Bem-vindo de volta!</p>
+        </div>
+        <div class="card-body p-4">
+            
+            @if (ViewBag.Erro != null)
+            {
+                <div class="alert alert-danger text-center small py-2 mb-4">
+                    @ViewBag.Erro
+                </div>
+            }
+
+            <form asp-controller="Login" asp-action="Entrar" method="post">
+                <div class="mb-3">
+                    <label class="form-label text-muted fw-bold small uppercase">E-mail</label>
+                    <input type="email" name="email" class="form-control form-control-lg bg-light" required placeholder="seu@email.com">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-muted fw-bold small uppercase">Senha</label>
+                    <input type="password" name="senha" class="form-control form-control-lg bg-light" required placeholder="••••••••">
+                </div>
+               <button type="submit" class="btn btn-custom-purple btn-lg w-100 fw-bold rounded-pill shadow-sm">
+                    Entrar
+                </button>
+                
+                <div class="text-center mt-4">
+                    <span class="text-muted small">Não tem uma conta?</span>
+                    <a asp-controller="Login" asp-action="Cadastro" class="text-custom-purple fw-bold text-decoration-none small ms-1">Cadastre-se</a>
+                </div>
+            </form>
+            
+        </div>
+    </div>
+
+</body>
+</html>
